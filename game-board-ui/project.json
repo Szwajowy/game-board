@@ -1,27 +1,27 @@
 {
-  "name": "game-board",
-  "$schema": "../../node_modules/nx/schemas/project-schema.json",
+  "name": "game-board-ui",
+  "$schema": "../node_modules/nx/schemas/project-schema.json",
   "projectType": "application",
   "prefix": "app",
-  "sourceRoot": "apps/game-board/src",
+  "sourceRoot": "game-board-ui/src",
   "tags": [],
   "targets": {
     "build": {
       "executor": "@angular/build:application",
       "outputs": ["{options.outputPath}"],
       "options": {
-        "outputPath": "dist/apps/game-board",
-        "browser": "apps/game-board/src/main.ts",
+        "outputPath": "dist/game-board-ui",
+        "browser": "game-board-ui/src/main.ts",
         "polyfills": ["zone.js"],
-        "tsConfig": "apps/game-board/tsconfig.app.json",
+        "tsConfig": "game-board-ui/tsconfig.app.json",
         "inlineStyleLanguage": "scss",
         "assets": [
           {
             "glob": "**/*",
-            "input": "apps/game-board/public"
+            "input": "game-board-ui/public"
           }
         ],
-        "styles": ["apps/game-board/src/styles.scss"]
+        "styles": ["game-board-ui/src/styles.scss"]
       },
       "configurations": {
         "production": {
@@ -52,21 +52,23 @@
       "executor": "@angular/build:dev-server",
       "configurations": {
         "production": {
-          "buildTarget": "game-board:build:production"
+          "buildTarget": "game-board-ui:build:production"
         },
         "development": {
-          "buildTarget": "game-board:build:development"
+          "buildTarget": "game-board-ui:build:development"
         }
       },
       "options": {
-        "host": "127.0.0.1"
+        "host": "127.0.0.1",
+        "proxyConfig": "game-board-ui/proxy.conf.json"
       },
-      "defaultConfiguration": "development"
+      "defaultConfiguration": "development",
+      "dependsOn": ["game-board-api:serve"]
     },
     "extract-i18n": {
       "executor": "@angular/build:extract-i18n",
       "options": {
-        "buildTarget": "game-board:build"
+        "buildTarget": "game-board-ui:build"
       }
     },
     "lint": {
@@ -76,17 +78,17 @@
       "executor": "@nx/jest:jest",
       "outputs": ["{workspaceRoot}/coverage/{projectRoot}"],
       "options": {
-        "jestConfig": "apps/game-board/jest.config.ts",
-        "tsConfig": "apps/game-board/tsconfig.spec.json"
+        "jestConfig": "game-board-ui/jest.config.ts",
+        "tsConfig": "game-board-ui/tsconfig.spec.json"
       }
     },
     "serve-static": {
       "continuous": true,
       "executor": "@nx/web:file-server",
       "options": {
-        "buildTarget": "game-board:build",
+        "buildTarget": "game-board-ui:build",
         "port": 4200,
-        "staticFilePath": "dist/apps/game-board/browser",
+        "staticFilePath": "dist/game-board-ui/browser",
         "spa": true
       }
     }

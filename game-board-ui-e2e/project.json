@@ -1,0 +1,9 @@
+{
+  "name": "game-board-ui-e2e",
+  "$schema": "../node_modules/nx/schemas/project-schema.json",
+  "projectType": "application",
+  "sourceRoot": "game-board-ui-e2e/src",
+  "implicitDependencies": ["game-board-ui"],
+  "// targets": "to see all targets run: nx show project game-board-ui-e2e --web",
+  "targets": {}
+}

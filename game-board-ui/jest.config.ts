@@ -1,8 +1,8 @@
 export default {
-  displayName: 'game-board',
-  preset: '../../jest.preset.js',
+  displayName: 'game-board-ui',
+  preset: '../jest.preset.js',
   setupFilesAfterEnv: ['<rootDir>/src/test-setup.ts'],
-  coverageDirectory: '../../coverage/apps/game-board',
+  coverageDirectory: '../coverage/game-board-ui',
   transform: {
     '^.+\\.(ts|mjs|js|html)$': [
       'jest-preset-angular',

@@ -1,0 +1,17 @@
+{
+  "name": "game-board-api-e2e",
+  "$schema": "../../node_modules/nx/schemas/project-schema.json",
+  "projectType": "application",
+  "implicitDependencies": ["game-board-api"],
+  "targets": {
+    "e2e": {
+      "executor": "@nx/jest:jest",
+      "outputs": ["{workspaceRoot}/coverage/{e2eProjectRoot}"],
+      "options": {
+        "jestConfig": "apps/game-board-api-e2e/jest.config.ts",
+        "passWithNoTests": true
+      },
+      "dependsOn": ["game-board-api:build", "game-board-api:serve"]
+    }
+  }
+}
